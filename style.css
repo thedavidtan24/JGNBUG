@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css);
+
+* {
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #030213, #09046b);;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+    background: #24323d;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.title {
+    font-size: 20px;
+    color: #a6fff8;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    position: relative;
+    text-align: center;
+}
+
+.message,
+.info1 {
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+}
+
+.info1 a {
+    color: #a6fff8;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.info1 a:hover {
+    color: #1ec79a;
+}
+
+.form label {
+    position: relative;
+}
+
+.form label input {
+    width: 100%;
+    padding: 10px 10px 20px 10px;
+    outline: none;
+    border: none;
+    border-radius: 10px;
+}
+
+.form label input + span {
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    color: #24323d;
+    font-size: 0.9em;
+    cursor: text;
+    transition: 0.3s ease;
+}
+
+.form label input:placeholder-shown + span {
+    top: 15px;
+    font-size: 0.9em;
+}
+
+.form label input:focus + span,
+.form label input:valid + span {
+    top: 30px;
+    font-size: 0.7em;
+    font-weight: 600;
+}
+
+.form label input:valid + span {
+    color: rgb(0, 0, 0);
+}
+
+select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #1a1a1a;
+    background-color: #fff;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+select:focus {
+    box-shadow: 0 0 0 2px #64f7c9;
+}
+
+td:first-child {
+    font: #fff;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 15px;
+    padding-bottom: 8px;
+    vertical-align: top;
+}
+
+.submit {
+    border: none;
+    outline: none;
+    background: #a6fff8;
+    padding: 10px;
+    border-radius: 10px;
+    color: #1B1B4D;
+    font-size: 16px;
+    transform: 0.3s ease;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #a6fff869;
+    transition: 0.3s;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body{
+    overflow: hidden;
+}
+
+.alert{
+    background: #9bffa2;
+    padding: 20px 40px;
+    min-width: 360px;
+    position: absolute;
+    right: 0px;
+    top: 10px;
+    border-radius: 4px;
+    border-left: 8px solid #0d9c00;
+}
+
+.alert .fa-circle-check{
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #083f01;
+    font-size: 30px;
+}
+
+.alert .msg{
+    padding: 0 20px;
+    font-size: 18px;
+    color: #108401;
+}
+
+.alert .close-btn{
+    position: absolute;
+    right: 0px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #8dea93;
+    padding: 0 10px;
+    cursor: pointer;
+}
+
+.alert.show{
+    animation: show_slide 1s ease forwards;
+}
+@keyframes show_slide {
+    0%{
+        transform: translateX(100%);
+    }
+    40%{
+        transform: translateX(-10%);
+    }
+    80%{
+        transform: translateX(0%);
+    }
+    100%{
+        transform: translateX(-10%);
+    }
+}
+.alert.hide{
+    display: none;
+}
+
+.close-btn:hover{
+    background: #69a861b4;
+}
+
+.close-btn .fa-times{
+    color: #0c6a00;
+    font-size: 22px;
+    line-height: 61px;
+}

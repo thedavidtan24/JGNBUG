@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Registrasi</title>
+  </head>
+
+  <body>
+    <form id="registerForm" autocomplete="off" class="form">
+      <p class="title">Register</p>
+      <p class="message">Register now to join!</p>
+      <label>
+        <input id="fullname" type="text" required />
+        <span>Fullname</span>
+      </label>
+      <tr>
+        <td>
+          <select id="kelas">
+            <option>XII.1 INT</option>
+            <option>XII.2 KOM 1</option>
+            <option>XII.3 KOM 2</option>
+            <option>XII.4 TEK 1</option>
+            <option>XII.5 TEK 2</option>
+            <option>XII.6 KED 1</option>
+            <option>XII.7 KED 2</option>
+            <option>XII.8 KED 3</option>
+            <option>XII.9 KED 4</option>
+            <option>XII.10 KED 5</option>
+            <option>XII.11 EKO 1</option>
+            <option>XII.12 EKO 2</option>
+            <option>XII.13 ADH</option>
+          </select>
+        </td>
+      </tr>
+      <button type="submit" class="submit">Submit</button>
+      <p class="info1">Pastikan data anda sudah sesuai!</p>
+    </form>
+
+    <div class="alert hide" id="customAlert">
+        <span class="fa-solid fa-circle-check"></span>
+        <span class="msg" id="alertMsg">Submission successful!</span>
+        <div class="close-btn" id="closeAlertBtn">
+            <span class="fas fa-times"></span>
+        </div>
+    </div>
+
+    <script>
+      const SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbyAv9M1KvqhF0yDUBTYbBicB_vSUfENuxPdYfxEU44vQmiVAIUUkd1Y4H2SSb3GQGUG/exec";
+
+      const alertBox = document.getElementById("customAlert");
+      const alertMsg = document.getElementById("alertMsg");
+      const closeAlertBtn = document.getElementById("closeAlertBtn");
+
+      function showAlert(message) {
+        alertMsg.textContent = message;
+        alertBox.classList.remove("hide");
+        alertBox.classList.add("show");
+      }
+
+      function hideAlert() {
+        alertBox.classList.remove("show");
+        alertBox.classList.add("hide");
+      }
+
+      closeAlertBtn.addEventListener("click", hideAlert);
+
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const fullname = document.getElementById("fullname").value;
+          const kelas = document.getElementById("kelas").value;
+
+          try {
+            await fetch(SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors", // penting karena Apps Script tidak set CORS header
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ fullname: fullname, kelas: kelas }),
+            });
+
+            showAlert("Berhasil terdaftar!");
+            e.target.reset();
+          } catch (err) {
+            console.error(err);
+            showAlert("Gagal mengirim data.");
+          }
+        });
+    </script>
+  </body>
+</html>
